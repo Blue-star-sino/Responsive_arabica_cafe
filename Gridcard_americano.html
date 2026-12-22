@@ -1,0 +1,262 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Cappuccino | Arabica</title>
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.13.2/font/bootstrap-icons.min.css">
+</head>
+<body>
+    <style>
+        *{ margin: 0; padding: 0; box-sizing: border-box }
+        body{ background-color: rgb(16, 15, 15); font-family: Cambria, Cochin, Georgia, Times, 'Times New Roman', serif; }
+        .header{ display: grid; grid-template-columns: 1fr 1fr; gap: 40px; border-radius: 20px; }
+        /*  =========== image ============= */
+        .head-image{ overflow: hidden; }
+        .head-image img{ object-fit: cover; width: 100%; height: 500px; border-radius: 20px; }
+        .sub-image{ display: grid; grid-template-columns: repeat(3,1fr); gap: 20px; margin-top: 10px; overflow: hidden; }
+        .sub-image img{ width: 100%; height: 200px; object-fit: cover; border-radius: 20px; border: 2px solid rgb(141, 141, 48); transition: all 0.3s ease; }
+        .sub-image img:hover{ transform: scale(1.01); box-shadow: 0 8px 20px rgb(141, 141, 48); }
+        /* ======== information ========== */
+        .head-info{ margin-top: 30px; }
+        .badge{ background-color: yellow; padding: 8px 10px; border-radius: 12px; font-weight: 600; }
+        .title{ font-size: 50px; font-weight: bold; margin-top: 20px; color: white; }
+        .subtitle{ font-size: 35px; color: rgb(83, 56, 5); font-weight: 500; }
+        .stars i{ font-size: 20px; color: yellow; margin-top: 20px; }
+        .stars span{ font-size: 20px; font-weight: 500; color: green; }
+        .price{ font-size: 30px; margin-top: 20px; font-weight: bold; }
+        .price span:first-child{ color: green; }
+        .price span:last-child{ color: wheat; }
+        .desc{ font-size: 20px; margin-top: 20px; color: brown; }
+        .size h4{ color: rgb(226, 213, 213); margin-top: 20px; }
+        .btn{ display: flex; gap: 10px; }
+        .btn button{ padding: 12px 20px; border-radius: 10px; border: 2px solid white; background-color: rgb(31, 30, 32); font-size: 16px; color: wheat; font-weight: 550; margin-top: 10px; }
+        .btn button:hover{ border: 2px solid yellow; }
+        .quantity h4{ margin-top: 20px; font-size: 16px; color: white; }
+        .qu-btn{ display: flex; gap: 10px; margin-top: 10px; }
+        .qu-btn button{ width: 250px; border-radius: 10px; font-size: 18px; border: none; background-color: bisque; font-weight: 600; transition: all 0.3s ease; }
+        .qu-btn button:hover{ transform: translateY(-4px); background-color: beige; box-shadow: 0 8px 20px rgb(226, 213, 213); }
+        .heart i{ width: 50px; height: 50px; display: grid; place-items: center; color: rgb(249, 246, 254); padding: 10px; background-color: rgb(56, 53, 53); border-radius: 50%; font-size: 16px; }
+        .heart i:hover{ background-color: white; color: black; }
+        .qu-btn input{ width: 70px; text-align: center; border: none; font-size: 16px; border-radius: 10px; background-color: rgb(39, 37, 37); color: white; }
+        .icons{ color: white; display: grid; grid-template-columns: repeat(3,1fr); gap: 10px; margin-top: 28px; }
+        .icon i{ color: rgb(38, 255, 4); font-size: 30px; }
+        .icon{ text-align: center; padding: 30px; background-color: rgb(54, 46, 46); font-size: 20px; border-radius: 12px; margin-right: 20px; transition: all 0.3s ease; }
+        .icon:hover{ transform: translateY(-4px); box-shadow: 0 8px 20px rgb(38, 255, 4); }
+        .icon p{ font-size: 16px; }
+        .about{ max-width: 1100px; margin: auto; margin-top: 50px; display: grid; grid-template-columns: 1fr 1fr; gap: 25px; }
+        .detail-desc{ padding: 25px; border-radius: 20px; border: 2px solid rgb(104, 167, 42); transition: all 0.3s ease; }
+        .detail-desc:hover{ transform: translateY(-4px); box-shadow: 0 8px 20px rgb(104, 167, 42); }
+        .detail-desc h1{ font-size: 30px; color: rgb(132, 255, 10); }
+        .ul{ margin-top: 20px; }
+        .ul li{ margin: 0 0 8px 18px; color: blanchedalmond; }
+        /* information */
+        .information{ padding: 25px; border-radius: 20px; border: 2px solid rgb(121, 53, 53); transition: all 0.3s ease; }
+        .information:hover{ transform: translateY(-4px); box-shadow: 0 8px 20px royalblue; }
+        .information h3{ color: rgb(30, 255, 79); font-size: 30px; }
+        table{ margin-top: 20px; width: 100%; border-collapse: collapse; }
+        td{ padding: 9px 0; border-bottom: 1px solid #333; color: blueviolet; }
+        td:last-child{ text-align: right; color: rgb(211, 199, 199); font-weight: bold; }
+        /* recoment */
+        .recomment{ max-width: 1400px; margin: auto; margin-top: 50px; }
+        .recomment h1{ font-size: 40px; text-align: center; color: white; font-family: Verdana, Geneva, Tahoma, sans-serif; }
+        .reco-image{ margin-top: 50px; display: grid; grid-template-columns: repeat(3,1fr); gap: 20px; }
+        .reco-image-control{ border: 2px solid rgb(68, 59, 59); border-radius: 20px; overflow: hidden; transition: all 0.3s ease; }
+        .reco-image-control:hover{ transform: translateY(-4px); box-shadow: 0 8px 20px rgb(121, 53, 53); }
+        .reco-image-control img{ width: 100%; height: 400px; object-fit: cover; transition: all 0.3s ease; }
+        .reco-image-control img:hover{ transform: scale(1.05); }
+        .reco-desc{ margin-left: 20px; margin-top: 20px; margin-bottom: 20px; }
+        .reco-desc h4{ color: rgb(218, 209, 209); margin-bottom: 20px; font-size: 30px; }
+        .reco-desc span{ color: rgb(209, 46, 46); font-size: 25px; font-weight: bold; }
+        footer{ margin-top: 50px; background-color: rgb(61, 54, 54); padding: 12px; text-align: center; }
+        nav{ display: flex; position: sticky; top: 0; z-index: 100; width: 100%; justify-content: space-between; background-color: rgb(63, 56, 56); padding: 10px 6%; }
+        nav a{ text-decoration: none; color: pink; font-family: 'Gill Sans', 'Gill Sans MT', Calibri, 'Trebuchet MS', sans-serif; }
+        nav h2{ color: rgb(249, 237, 239); font-family: 'Gill Sans', 'Gill Sans MT', Calibri, 'Trebuchet MS', sans-serif; }
+
+        /* ================= RESPONSIVE ================= */
+        .header{ padding: 20px 6%; }
+        .about, .recomment{ padding: 0 6%; }
+        .about{ max-width: 1200px; }
+        .icon{ margin-right: 0; }
+        .head-image img{ display: block; }
+        .qu-btn button{ flex: 1; width: auto; }
+        .btn{ flex-wrap: wrap; }
+
+        /* ===== TABLET ===== */
+        @media (max-width: 992px){
+            .header{ grid-template-columns: 1fr; gap: 10px; }
+            .head-info{ margin-top: 10px; }
+            .head-image img{ height: 420px; }
+            .sub-image img{ height: 140px; }
+            .about{ grid-template-columns: 1fr; }
+            .reco-image{ grid-template-columns: repeat(2, 1fr); }
+            .reco-image-control img{ height: 300px; }
+        }
+
+        /* ===== PHONE ===== */
+        @media (max-width: 576px){
+            .header{ padding: 15px 5%; }
+            .about, .recomment{ padding: 0 5%; }
+            .head-image img{ height: 280px; }
+            .sub-image{ gap: 8px; }
+            .sub-image img{ height: 80px; border-radius: 12px; }
+            .title{ font-size: 34px; }
+            .subtitle{ font-size: 24px; }
+            .price{ font-size: 26px; }
+            .desc{ font-size: 17px; }
+            .btn button{ padding: 10px 16px; }
+            .qu-btn{ flex-wrap: wrap; }
+            .qu-btn button{ min-width: 140px; }
+            .icons{ grid-template-columns: 1fr; }
+            .icon{ padding: 18px; }
+            .detail-desc, .information{ padding: 18px; }
+            .detail-desc h1, .information h3{ font-size: 24px; }
+            .recomment h1{ font-size: 28px; }
+            .reco-image{ grid-template-columns: 1fr; margin-top: 25px; }
+            .reco-image-control img{ height: 240px; }
+            .reco-desc h4{ font-size: 24px; }
+            nav{ padding: 10px 5%; }
+        }
+
+    </style>
+
+<!-- ==================== navbar ======================= -->
+    <nav>
+        <h2><i class="bi bi-cup-fill"></i> Arabica</h2>
+        <a href="./Gridcard.html#product"><i class="bi bi-arrow-left"></i> Back to Menu</a>
+    </nav>
+
+    <!-- ================================= home page ================== -->
+     <header class="header">
+
+        <!-- image -->
+         <div class="head-image">
+               <img src="https://images.unsplash.com/photo-1572442388796-11668a67e53d?w=600" alt="Cappuccino">
+            <div class="sub-image">
+                <img src="https://i.pinimg.com/1200x/47/f9/e1/47f9e1817dff1fcd5e8756b6771fa192.jpg" alt="">
+                <img src="https://i.pinimg.com/1200x/6b/03/d0/6b03d0d1cc8d6b95cd85be87ab07723e.jpg" alt="">
+                <img src="https://i.pinimg.com/736x/73/ea/cd/73eacd6bb44d1a6397ecb06ec64db359.jpg" alt="">
+            </div>
+         </div>
+
+         <!-- information -->
+          <div class="head-info">
+            <span class="badge">Popular</span>
+            <h1 class="title">Cappuccino</h1>
+            <p class="subtitle">arabica</p>
+            <p class="stars">
+                <i class="bi bi-star-fill"></i>
+                <i class="bi bi-star-fill"></i>
+                <i class="bi bi-star-fill"></i>
+                <i class="bi bi-star-fill"></i>
+                <span>4.8 (96 Reviews)</span>
+            </p>
+            <div class="price">
+                <span>$2.25</span>
+                <span><del>$2.75</del></span>
+            </div>
+            <p class="desc">Rich espresso topped with steamed milk and a thick layer of soft foam. Warm, balanced and comforting any time of the day.</p>
+            <div class="size">
+                <h4>Size</h4>
+                <div class="btn">
+                    <button>Small</button>
+                    <button>Medium</button>
+                    <button>Large</button>
+                </div>
+            </div>
+            <div class="quantity">
+                <h4>Quantity</h4>
+                <div class="qu-btn">
+                    <input type="number" min="1" value="1">
+                    <button>Add to cart</button>
+                    <span class="heart"><i class="bi bi-heart-fill"></i></span>
+                </div>
+            </div>
+            <div class="icons">
+                <div class="icon"><i class="bi bi-cup-hot"></i><p>Served hot</p></div>
+                <div class="icon"><i class="bi bi-truck"></i><p>Fast delivery</p></div>
+                <div class="icon"><i class="bi bi-patch-check-fill"></i><p>Quality beans</p></div>
+            </div>
+          </div>
+
+     </header>
+
+     <!-- ============================= about detail =============================== -->
+      <section class="about">
+        <!-- description -->
+         <div class="detail-desc">
+            <h1>Description</h1>
+            <ul class="ul">
+                <li>Single shot of Arabica espresso</li>
+                <li>Steamed milk with creamy foam</li>
+                <li>Optional topping: cocoa or cinnamon</li>
+                <li>Served hot in a ceramic cup</li>
+            </ul>
+         </div>
+
+         <!-- information -->
+          <div class="information">
+            <h3>Information</h3>
+            <table>
+               <tr>
+                <td>Category</td>
+                <td>Hot Coffee</td>
+              </tr>
+               <tr>
+                <td>Calories</td>
+                <td>120 kcal</td>
+              </tr>
+               <tr>
+                <td>Caffeine</td>
+                <td>Medium</td>
+              </tr>
+               <tr>
+                <td>Prep time</td>
+                <td>4 minutes</td>
+              </tr>
+            </table>
+          </div>
+        </section>
+
+        <!-- ============================ you may also like ================== -->
+         <div class="recomment">
+            <h1>You may also like</h1>
+            <div class="reco-image">
+                <div class="reco-image-control">
+                    <a href="./Gridcard_americano.html">
+                       <img src="https://images.unsplash.com/photo-1572442388796-11668a67e53d?w=600" alt="Americano">
+                    </a>
+                    <div class="reco-desc">
+                       <h4>Americano</h4>
+                       <span>$1.75</span>
+                   </div>
+                </div>
+
+                <div class="reco-image-control">
+                    <a href="./Gridcard_caramel-macchiato.html">
+                       <img src="https://images.unsplash.com/photo-1495474472287-4d71bcdd2085?w=600" alt="Caramel Macchiato">
+                    </a>
+                    <div class="reco-desc">
+                       <h4>Caramel Macchiato</h4>
+                       <span>$3.00</span>
+                   </div>
+                </div>
+
+                <div class="reco-image-control">
+                    <a href="./Gridcard_mocha.html">
+                       <img src="https://images.unsplash.com/photo-1514432324607-a09d9b4aefdd?w=600" alt="Mocha">
+                    </a>
+                    <div class="reco-desc">
+                       <h4>Mocha</h4>
+                       <span>$2.75</span>
+                   </div>
+                </div>
+            </div>
+         </div>
+         <!-- =========================== footer ============== -->
+          <footer>
+            &copy; 2026 Arabica. All rights reserved
+          </footer>
+
+</body>
+</html>

@@ -1,0 +1,192 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Add Caramel Macchiato | Arabica</title>
+
+    <style>
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        body { font-family: 'Trebuchet MS', Arial, sans-serif; background-color: #171717; padding: 30px; }
+        .container { max-width: 1200px; min-height: 850px; border-radius: 20px; margin: auto; padding: 20px; background-color: rgb(46, 43, 43); display: grid; grid-template-columns: 1fr 1fr; gap: 20px; }
+
+        /* Image */
+        .image { width: 100%; margin: auto; padding: 20px; background-color: #292929; border-radius: 15px; position: sticky; top: 20px; align-self: start; }
+        .image img { width: 100%; height: 750px; object-fit: cover; border-radius: 12px; }
+
+        /* Options */
+        .opts { padding: 10px 20px; }
+        .back { display: inline-block; color: pink; text-decoration: none; margin-bottom: 5px; }
+        .back:hover { color: yellow; }
+        .product-name { font-size: 40px; color: white; }
+        .product-price { font-size: 22px; color: rgb(224, 90, 90); font-weight: bold; }
+        .form { margin-top: 15px; display: grid; gap: 12px; margin-bottom: 20px; }
+        h2 { margin-top: 20px; font-size: 30px; color: beige; }
+        .desc { color: rgb(140, 140, 233); display: flex; align-items: center; gap: 10px; }
+        .desc label { font-size: 17px; cursor: pointer; }
+        .desc input { width: 17px; height: 17px; cursor: pointer; accent-color: yellowgreen; }
+        hr { border: 1px solid #555; margin-top: 15px; }
+        .field { width: 100%; padding: 12px; border: none; border-radius: 10px; background-color: #292929; color: white; font-size: 16px; }
+
+        /* Button */
+        button { font-size: 20px; text-align: center; padding: 13px 20px; border-radius: 10px; border: none; font-weight: 600; width: 100%; background-color: beige; cursor: pointer; transition: 0.3s; }
+        button:hover { background-color: yellowgreen; transform: translateY(-3px); }
+
+        /* Tablet */
+        @media screen and (max-width: 900px) {
+            .container { grid-template-columns: 1fr; }
+            .image { position: static; }
+            .image img { height: 450px; }
+        }
+
+        /* Mobile */
+        @media screen and (max-width: 480px) {
+            body { padding: 10px; }
+            .container { padding: 10px; gap: 10px; }
+            .image { padding: 10px; }
+            .image img { height: 300px; }
+            .opts { padding: 10px; }
+            h2 { font-size: 24px; }
+            .product-name { font-size: 30px; }
+            .desc label { font-size: 14px; }
+        }
+    </style>
+</head>
+
+<body>
+
+    <div class="container">
+
+        <!-- Image -->
+        <div class="image">
+           <img src="https://images.unsplash.com/photo-1514432324607-a09d9b4aefdd?w=600" alt="Caramel Macchiato">
+
+        </div>
+
+        <!-- Options -->
+        <div class="opts">
+
+            <a class="back" href="./Gridcard.html#product">&larr; Back to Menu</a>
+            <h1 class="product-name">Caramel Macchiato</h1>
+            <p class="product-price">From $2.50</p>
+
+            <form action="#">
+                <input type="hidden" name="Product" value="Caramel Macchiato">
+
+                <!-- Size -->
+                <div class="size">
+                    <h2>Size</h2>
+                    <div class="form">
+                        <div class="desc">
+                            <input type="radio" value="Small" id="size-small" name="Size">
+                            <label for="size-small">Small : $2.50</label>
+                        </div>
+
+                        <div class="desc">
+                            <input type="radio" value="Medium" id="size-medium" name="Size" checked>
+                            <label for="size-medium">Medium : $3.00</label>
+                        </div>
+
+                        <div class="desc">
+                            <input type="radio" value="Large" id="size-large" name="Size">
+                            <label for="size-large">Large : $3.50</label>
+                        </div>
+
+                    </div>
+                    <hr>
+                </div>
+
+                <!-- Sugar -->
+                <div class="sugar">
+                    <h2>Sugar</h2>
+                    <div class="form">
+                        <div class="desc">
+                            <input type="radio" value="0%" id="sugar-0" name="Sugar">
+                            <label for="sugar-0">No sugar</label>
+                        </div>
+
+                        <div class="desc">
+                            <input type="radio" value="25%" id="sugar-25" name="Sugar">
+                            <label for="sugar-25">25% : Less sweet</label>
+                        </div>
+
+                        <div class="desc">
+                            <input type="radio" value="50%" id="sugar-50" name="Sugar" checked>
+                            <label for="sugar-50">50% : Regular</label>
+                        </div>
+
+                        <div class="desc">
+                            <input type="radio" value="100%" id="sugar-100" name="Sugar">
+                            <label for="sugar-100">100% : Extra sweet</label>
+                        </div>
+
+                    </div>
+                    <hr>
+                </div>
+
+                <!-- Ice -->
+                <div class="iced">
+                    <h2>Ice</h2>
+                    <div class="form">
+                        <div class="desc">
+                            <input type="radio" value="No ice" id="ice-no-ice" name="Ice">
+                            <label for="ice-no-ice">No Ice</label>
+                        </div>
+
+                        <div class="desc">
+                            <input type="radio" value="Less ice" id="ice-less-ice" name="Ice">
+                            <label for="ice-less-ice">Less Ice</label>
+                        </div>
+
+                        <div class="desc">
+                            <input type="radio" value="Normal ice" id="ice-normal-ice" name="Ice" checked>
+                            <label for="ice-normal-ice">Normal Ice</label>
+                        </div>
+
+                    </div>
+                    <hr>
+                </div>
+
+                <!-- Extra -->
+                <div class="extra">
+                    <h2>Extra</h2>
+                    <div class="form">
+                        <div class="desc">
+                            <input type="checkbox" name="Extra" value="Extra shot" id="extra-extra-shot">
+                            <label for="extra-extra-shot">Extra shot +$0.50</label>
+                        </div>
+
+                        <div class="desc">
+                            <input type="checkbox" name="Extra" value="Cream" id="extra-cream">
+                            <label for="extra-cream">Cream +$0.30</label>
+                        </div>
+
+                        <div class="desc">
+                            <input type="checkbox" name="Extra" value="Pearls" id="extra-pearls">
+                            <label for="extra-pearls">Pearls +$0.50</label>
+                        </div>
+
+                    </div>
+                    <hr>
+                </div>
+
+                <!-- Quantity + contact -->
+                <div class="contact">
+                    <h2>Quantity</h2>
+                    <div class="form">
+                        <input class="field" type="number" name="Quantity" min="1" value="1">
+                        <input class="field" type="text" name="Phone" placeholder="Your phone" required>
+                    </div>
+                </div>
+
+                <!-- Button -->
+                <button type="submit">Add to Cart</button>
+
+            </form>
+
+        </div>
+
+    </div>
+
+</body>
+</html>
